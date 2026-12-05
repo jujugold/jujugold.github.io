@@ -1,7 +1,500 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julian Goldhill — Data Scientist</title>
+<meta name="description" content="Julian Goldhill, data scientist in Tel Aviv. Pricing algorithms, behavioral economics, and a basketball shot model you can play.">
+<meta property="og:title" content="Julian Goldhill — Data Scientist">
+<meta property="og:description" content="Pricing algorithms, behavioral economics, and a basketball shot model you can play.">
+<meta property="og:url" content="https://juliangoldhill.com">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0b0f'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23f5c46b'>JG</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0f; --panel:#131318; --ink:#f2f0eb; --ink2:#aaa69e; --ink3:#6f6c66; --line:rgba(242,240,235,.11);
+  --gold:#f5c46b; --rose:#f0627e; --cyan:#5fd6c4;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:radial-gradient(1000px 520px at 85% -120px,rgba(245,196,107,.07),transparent 70%),var(--bg);background-repeat:no-repeat;color:var(--ink);
+  font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+em{font-style:normal}
+::selection{background:var(--gold);color:#0b0b0f}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap.wide{max-width:1280px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,11,15,.78);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+nav .logo{font-weight:600;font-size:17px;letter-spacing:-.01em}
+nav ul{display:flex;gap:30px;list-style:none;font-size:15px;color:var(--ink2)}
+nav ul a{transition:color .2s}nav ul a:hover{color:var(--ink)}
+@media (max-width:720px){nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;height:88vh;min-height:560px;max-height:900px}
+#particles{position:absolute;inset:0;width:100%;height:100%}
+.hero .bottom{position:absolute;left:0;right:0;bottom:48px}
+.hero .role{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.hero .tag{font-size:clamp(20px,2.2vw,26px);line-height:1.4;max-width:640px;margin-top:14px;color:var(--ink)}
+.hero .hint{font-size:14px;color:var(--ink2);margin-top:14px;transition:opacity .8s}
+
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.label{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(30px,4vw,46px);font-weight:600;line-height:1.12;letter-spacing:-.025em;margin-top:14px}
+.lede{font-size:19px;color:var(--ink2);max-width:640px;margin-top:18px}
+.lede b{color:var(--ink);font-weight:500}
+
+/* about */
+.about .text{max-width:760px;margin-top:26px;display:grid;gap:18px;font-size:clamp(19px,2vw,22px);line-height:1.55}
+.about .text p+p{color:var(--ink2)}
+.stats{display:flex;gap:56px;margin-top:48px;flex-wrap:wrap}
+.stat .n{font-size:64px;font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat .k{font-size:15px;color:var(--ink2);margin-top:8px}
+
+/* shot lab */
+.lab{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:20px;align-items:stretch;margin-top:40px}
+.left{display:flex;flex-direction:column;gap:20px;min-width:0}
+.court-wrap{position:relative;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(180deg,#101016,#0d0d12)}
+#court{display:block;width:100%;aspect-ratio:5/3;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.hud{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.hud b{color:var(--ink);font-weight:500}
+.hud button{pointer-events:auto;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:7px 13px;border-radius:8px;border:1px solid var(--line);color:var(--ink2);background:rgba(11,11,15,.6);transition:all .2s}
+.hud button:hover{border-color:var(--gold);color:var(--gold)}
+.hud button[aria-pressed="true"]{color:var(--gold);border-color:rgba(245,196,107,.4)}
+.over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(11,11,15,.86);backdrop-filter:blur(6px);padding:24px}
+.over[hidden]{display:none}
+.over .fin{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.over .big{font-size:clamp(56px,8vw,96px);font-weight:600;line-height:1;letter-spacing:-.03em;margin:10px 0 14px}
+.over .big small{font-size:.28em;font-weight:500;color:var(--ink2);letter-spacing:0;margin-left:8px}
+.over p{color:var(--ink2);max-width:430px;margin:0 auto 24px;font-size:16px}
+.over p b{color:var(--ink);font-weight:500}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:14px 24px;border-radius:10px;background:var(--gold);color:#0b0b0f;font-size:16px;font-weight:600;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.under,.panel{border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px 22px}
+.insight{font-size:16.5px;line-height:1.45;min-height:2.9em;display:flex;align-items:center}
+.insight em{color:var(--gold);font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(10,28px);gap:6px}
+.strip i{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.strip i.cur{border-color:var(--ink2);color:var(--ink)}
+.strip i.make{background:var(--gold);border-color:var(--gold);color:#0b0b0f;font-weight:500}
+.strip i.miss{border-color:var(--rose);color:var(--rose)}
+.panel{padding:24px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.k{font-size:13px;color:var(--ink2)}
+.k i{font-style:normal;color:var(--ink3)}
+.tiles{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;align-items:end}
+.tiles .v{font-size:30px;font-weight:600;line-height:1;margin-top:8px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tiles .pts .v{font-size:56px;color:var(--gold)}
+.tiles .v.pos{color:var(--cyan)}.tiles .v.neg{color:var(--rose)}
+.prob,.chartbox,.career{border-top:1px solid var(--line);padding-top:18px}
+.prob .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:6px}
+.prob .pv{font-size:44px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.prob .xp{font-size:13px;color:var(--ink2);text-align:right;line-height:1.4}
+.pbar{height:4px;border-radius:9px;background:var(--line);margin-top:12px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:9px;background:var(--gold);transition:width .12s}
+.chartbox .lg{display:flex;gap:18px;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.chartbox .lg span::before{content:"";display:inline-block;width:18px;height:0;border-top:2px solid var(--gold);vertical-align:middle;margin-right:7px}
+.chartbox .lg span.e::before{border-top:2px dashed var(--ink2)}
+#chart{width:100%;height:auto;display:block;margin-top:10px;overflow:visible}
+.career{font-size:13.5px;line-height:1.6;color:var(--ink2);margin-top:auto}
+.career b{color:var(--ink);font-weight:500}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px}
+.how .num{font-family:var(--mono);font-size:13px;color:var(--gold)}
+.how h3{font-size:17px;font-weight:600;margin:8px 0 6px}
+.how p{font-size:15.5px;line-height:1.55;color:var(--ink2)}
+.mj{margin-top:56px;font-size:15px;color:var(--ink3)}
+@media (max-width:1000px){.lab{grid-template-columns:1fr}.how{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){.under{grid-template-columns:1fr;gap:14px}.strip{grid-template-columns:repeat(10,1fr)}.insight{min-height:4.4em}}
+@media (max-width:560px){.court-wrap{margin-inline:-24px;border-radius:0;border-inline:0}.hud{top:10px;left:12px;right:12px;font-size:10.5px}.hud button{padding:5px 9px;font-size:10px}.how{grid-template-columns:1fr}.panel{padding:20px}}
+
+/* experience */
+.rows{list-style:none;margin-top:36px;max-width:860px}
+.rows li{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows .when{font-family:var(--mono);font-size:14px;color:var(--ink2);padding-top:3px}
+.rows h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.rows .org{font-size:16px;color:var(--ink2)}
+.rows .now{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(245,196,107,.4);border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:2px;font-weight:500}
+@media (max-width:560px){.rows li{grid-template-columns:1fr;gap:4px}}
+
+/* skills */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:36px}
+.cols h3{font-size:14px;font-weight:500;color:var(--ink2);margin-bottom:12px}
+.cols .grp+.grp{margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:15px;padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.edu div+div{margin-top:22px}
+.edu b{display:block;font-size:19px;font-weight:600}
+.edu span{display:block;font-size:16px;color:var(--ink2)}
+@media (max-width:760px){.cols{grid-template-columns:1fr;gap:40px}}
+
+/* contact */
+.contact h2{font-size:clamp(36px,6vw,64px)}
+.contact .mail{display:inline-block;margin-top:28px;font-size:clamp(20px,3vw,30px);font-weight:500;color:var(--gold);border-bottom:2px solid rgba(245,196,107,.4);transition:border-color .2s}
+.contact .mail:hover{border-color:var(--gold)}
+.contact .links{display:flex;gap:26px;margin-top:28px;font-size:16px;color:var(--ink2)}
+.contact .links a:hover{color:var(--ink)}
+footer{padding:28px 0 40px;font-size:14px;color:var(--ink3)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
 <body>
-<h1>Hello World</h1>
-<p>I'm hosted with GitHub Pages.</p>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">Julian Goldhill</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#shotlab">Shot Lab</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<main>
+<header class="hero" id="top">
+  <h1 class="sr">Julian Goldhill</h1>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="bottom"><div class="wrap">
+    <div class="role">Data Scientist · Tel Aviv</div>
+    <p class="tag">I build pricing algorithms at Seller Snap and study how people make decisions.</p>
+    <p class="hint" id="hint">Move your cursor through the name.</p>
+  </div></div>
+</header>
+
+<section class="about" id="about"><div class="wrap">
+  <div class="label rv">About</div>
+  <div class="text rv">
+    <p>I'm a data scientist interested in why people choose what they choose, and in building models that predict it.</p>
+    <p>At Seller Snap I work on algorithmic repricing for Amazon sellers. I hold an MA in Behavioral Economics, and I research with Dr. Guy Hochman how payment mechanisms change the conclusions of loss/gain dictator-game experiments.</p>
+  </div>
+  <div class="stats rv">
+    <div class="stat"><div class="n">06</div><div class="k">years in data</div></div>
+    <div class="stat"><div class="n">02</div><div class="k">degrees in economics</div></div>
+  </div>
+</div></section>
+
+<section class="shot" id="shotlab"><div class="wrap wide">
+  <div class="label rv">Shot Lab</div>
+  <h2 class="rv">Take a shot. A model scores it.</h2>
+  <p class="lede rv">I play basketball most weeks, so I built a hoop with a model attached. <b>Pull back on the court and release.</b> While you aim, the model estimates your chance of scoring. Then it tracks your points against what it expected.</p>
+  <div class="lab rv">
+    <div class="left">
+      <div class="court-wrap">
+        <canvas id="court" aria-label="Basketball shot game. Drag back and release to shoot."></canvas>
+        <div class="hud"><span><b id="hudShot">Shot 01 / 10</b> <span id="hudVal"></span> <span id="hudStreak"></span></span>
+          <button id="modelBtn" aria-pressed="true">Model: on</button></div>
+        <div class="over" id="over" hidden>
+          <div><div class="fin">Final score</div><div class="big" id="overPts">0<small>pts</small></div><p id="overMsg"></p><button class="btn" id="again">Play again</button></div>
+        </div>
+      </div>
+      <div class="under"><p class="insight" id="insight" aria-live="polite"></p><div class="strip" id="strip"></div></div>
+    </div>
+    <aside class="panel">
+      <div class="tiles">
+        <div class="pts"><div class="k">Points</div><div class="v" id="pts">0</div></div>
+        <div><div class="k">Expected</div><div class="v" id="xpts">0.0</div></div>
+        <div><div class="k">Difference</div><div class="v" id="diff">+0.0</div></div>
+      </div>
+      <div class="prob">
+        <div class="k">Make probability <i>· 100 simulated shots</i></div>
+        <div class="row"><div class="pv" id="prob">—</div><div class="xp" id="xp">aim to run<br>the simulation</div></div>
+        <div class="pbar"><i id="pbar"></i></div>
+      </div>
+      <div class="chartbox">
+        <div class="k">Cumulative points by shot</div>
+        <svg id="chart" viewBox="0 0 320 120" role="img" aria-label="Cumulative actual versus expected points"></svg>
+        <div class="lg"><span>Actual</span><span class="e">Expected</span></div>
+      </div>
+      <div class="career" id="career"></div>
+    </aside>
+  </div>
+  <div class="how">
+    <div class="rv"><div class="num">01</div><h3>Physics</h3><p>The ball, rim and backboard are simulated 120 times per second. Your real shot and every simulated shot run through the same code.</p></div>
+    <div class="rv"><div class="num">02</div><h3>Uncertainty</h3><p>Nobody releases the ball the same way twice. Each shot gets a small random error in angle and speed, and the error grows with distance.</p></div>
+    <div class="rv"><div class="num">03</div><h3>Simulation</h3><p>While you aim, the model plays your shot 100 times with that error. The share that go in is your make probability.</p></div>
+    <div class="rv"><div class="num">04</div><h3>Expected value</h3><p>Expected points are probability times shot value. The chart separates your decisions from your luck, and your all-time percentage comes with a 95% confidence interval.</p></div>
+  </div>
+  <p class="mj">"Talent wins games, but teamwork and intelligence win championships." Michael Jordan</p>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="label rv">Experience</div>
+  <ul class="rows rv">
+    <li><div class="when">2024 – now</div><div><h3>Data Scientist <span class="now">Current</span></h3><div class="org">Seller Snap · algorithmic repricing for Amazon sellers</div></div></li>
+    <li><div class="when">2022 – 2024</div><div><h3>Senior Data Analyst</h3><div class="org">Topicx</div></div></li>
+    <li><div class="when">2020 – 2023</div><div><h3>Graduate Teaching Assistant, Mathematics and Statistics</h3><div class="org">Reichman University</div></div></li>
+    <li><div class="when">2019 – 2020</div><div><h3>Senior Pricing and Data Analyst</h3><div class="org">Center Stage</div></div></li>
+    <li><div class="when">2017 – 2018</div><div><h3>Venture Capital Analyst</h3><div class="org">Casa Verde Capital</div></div></li>
+    <li><div class="when">Founder</div><div><h3>Golden Analytics</h3><div class="org">Independent analytics work</div></div></li>
+  </ul>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="label rv">Skills and education</div>
+  <div class="cols rv">
+    <div>
+      <div class="grp"><h3>Languages</h3><div class="chips"><span>Python</span><span>SQL</span><span>R</span></div></div>
+      <div class="grp"><h3>Tools</h3><div class="chips"><span>Power BI</span><span>Tableau</span><span>Excel</span><span>ArcGIS</span></div></div>
+      <div class="grp"><h3>Methods</h3><div class="chips"><span>Econometrics</span><span>Pricing algorithms</span><span>Experimental design</span><span>Simulation</span></div></div>
+    </div>
+    <div class="edu">
+      <h3>Education</h3>
+      <div><b>MA, Behavioral Economics</b><span>Reichman University, 2020 – 2022</span></div>
+      <div><b>BA, Economics, Thesis Honors</b><span>Tufts University, 2015 – 2019 · econometrics focus, finance minor</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div class="label">Contact</div>
+  <h2>Get in touch.</h2>
+  <a class="mail" href="mailto:juliangoldhill@gmail.com">juliangoldhill@gmail.com</a>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/juliangoldhill" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/jujugold" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© <span id="yr"></span> Julian Goldhill</span><span>Tel Aviv</span></div></footer>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+$('#yr').textContent=new Date().getFullYear();
+if(!FINE)$('#hint').textContent='Drag a finger through the name.';
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* hero: the name, drawn from particles that move away from the cursor */
+(()=>{
+  const cv=$('#particles'),ctx=cv.getContext('2d');let W,H,dpr,parts=[],hm={x:-9999,y:-9999},moved=false;
+  function build(){
+    dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const o=document.createElement('canvas'),oc=o.getContext('2d');o.width=W;o.height=H;
+    const two=W<760,fs=two?Math.min(W*.2,120):Math.min(W*.105,H*.24,150);
+    oc.fillStyle='#fff';oc.textAlign='center';oc.textBaseline='middle';oc.font=`700 ${fs}px Inter, system-ui, sans-serif`;
+    if(two){oc.fillText('Julian',W/2,H*.34);oc.fillText('Goldhill',W/2,H*.34+fs*1.05)}else oc.fillText('Julian Goldhill',W/2,H*.42);
+    const data=oc.getImageData(0,0,W,H).data,step=3;const old=parts;parts=[];
+    for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){if(data[(y*W+x)*4+3]>128){const p=old.length?old[parts.length%old.length]:null;
+      parts.push({hx:x,hy:y,x:p?p.x:x+(Math.random()-.5)*W*.4,y:p?p.y:y+(Math.random()-.5)*H*.4,vx:0,vy:0,s:Math.random()*.5+1.05,g:Math.random()<.18})}}
+  }
+  const at=(x,y)=>{const b=cv.getBoundingClientRect();hm.x=x-b.left;hm.y=y-b.top;if(!moved){moved=true;$('#hint').style.opacity=0}};
+  cv.addEventListener('mousemove',e=>at(e.clientX,e.clientY));cv.addEventListener('mouseleave',()=>{hm.x=hm.y=-9999});
+  cv.addEventListener('touchmove',e=>at(e.touches[0].clientX,e.touches[0].clientY),{passive:true});cv.addEventListener('touchend',()=>{hm.x=hm.y=-9999});
+  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  function frame(){requestAnimationFrame(frame);if(!vis)return;ctx.clearRect(0,0,W,H);const R=W<760?60:110;
+    for(const p of parts){const dx=p.x-hm.x,dy=p.y-hm.y,d2=dx*dx+dy*dy;
+      if(d2<R*R){const d=Math.sqrt(d2)||1,f=(1-d/R)*5;p.vx+=dx/d*f;p.vy+=dy/d*f}
+      p.vx+=(p.hx-p.x)*.05;p.vy+=(p.hy-p.y)*.05;p.vx*=.85;p.vy*=.85;p.x+=p.vx;p.y+=p.vy;
+      ctx.fillStyle=p.g||Math.abs(p.vx)+Math.abs(p.vy)>1.5?'#f5c46b':'#f2f0eb';ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,6.283);ctx.fill()}}
+  document.fonts.ready.then(()=>{build();if(RM)parts.forEach(p=>{p.x=p.hx;p.y=p.hy});frame()});
+  let rt,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(build,200)});
+})();
+
+/* ============================ SHOT LAB ============================ */
+(()=>{
+  const cv=$('#court'),ctx=cv.getContext('2d');
+  // world (logical units; y grows downward)
+  const LW=1000,LH=600,G=1400,R=17,FLOOR=540,RIM_Y=250,RX1=820,RX2=888,RIMR=4,BBX=902,BB_TOP=140,BB_BOT=268,DT=1/120,REST=.5;
+  const HOOP=(RX1+RX2)/2,LINE3=345,BALL_Y=400,ROUND=10,NS=100;
+  // release noise: nobody repeats a shot exactly, and it gets worse with distance
+  const NOISE_ANG=2.6,NOISE_SPD=.023;const spread=x=>.6+(HOOP-x)/500;
+  const COL={gold:'#f5c46b',amber:'#f59e4b',rose:'#f0627e',violet:'#8f7bff',cyan:'#5fd6c4',ink:'#f2f0eb'};
+
+  // --- physics: one step function shared by the real ball and every simulated one
+  function step(s){
+    s.vy+=G*DT;const py=s.y;s.x+=s.vx*DT;s.y+=s.vy*DT;
+    for(const rx of [RX1,RX2]){const dx=s.x-rx,dy=s.y-RIM_Y,d=Math.hypot(dx,dy)||1,min=R+RIMR;
+      if(d<min){const nx=dx/d,ny=dy/d,vn=s.vx*nx+s.vy*ny;if(vn<0){s.vx-=(1+REST)*vn*nx;s.vy-=(1+REST)*vn*ny;s.hit=Math.abs(vn)}s.x=rx+nx*min;s.y=RIM_Y+ny*min}}
+    if(s.vx>0&&s.x+R>BBX&&s.x<BBX&&s.y>BB_TOP-8&&s.y<BB_BOT+8){s.x=BBX-R;s.hit=Math.abs(s.vx);s.vx*=-.55}
+    if(s.x>RX1&&s.x<RX2){if(py<RIM_Y&&s.y>=RIM_Y&&!s.bad&&!s.scored)s.scored=1;if(py>RIM_Y&&s.y<=RIM_Y)s.bad=1}
+    if(s.y+R>FLOOR){s.y=FLOOR-R;s.vy*=-.55;s.vx*=.7;s.floor=1;s.bad=1}
+  }
+  function sim(x,y,vx,vy,rec){const s={x,y,vx,vy};
+    for(let i=0;i<700;i++){step(s);if(rec&&i%3===0)rec.push(s.x,s.y);if(s.scored){if(rec)rec.push(s.x,s.y+26);return 1}if(s.floor||s.x>LW+60||s.x<-60)return 0}return 0}
+  // fixed noise draws (common random numbers) so the estimate moves smoothly as you aim
+  let seed=20261205;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const gauss=r=>{const u=Math.sqrt(-2*Math.log(r()+1e-12)),a=6.283185*r();return[u*Math.cos(a),u*Math.sin(a)]};
+  const NZ=[...Array(NS)].map(()=>gauss(rnd));
+  function predict(x,aim){const f=spread(x),sa=NOISE_ANG*f*Math.PI/180,ss=NOISE_SPD*f;let made=0;const paths=[];
+    for(let i=0;i<NS;i++){const a=aim.ang+NZ[i][0]*sa,v=aim.spd*(1+NZ[i][1]*ss),rec=i%5===0?[]:null,m=sim(x,BALL_Y,v*Math.cos(a),-v*Math.sin(a),rec);made+=m;if(rec)paths.push({p:rec,m})}
+    const mean=[];sim(x,BALL_Y,aim.spd*Math.cos(aim.ang),-aim.spd*Math.sin(aim.ang),mean);
+    return{p:made/NS,paths,mean}}
+  function aimFrom(dx,dy){const L=Math.hypot(dx,dy);if(L<24)return null;const t=Math.min(1,(L-24)/276);return{ang:Math.atan2(-dy,dx),spd:520+830*t,t}}
+  const wilson=(m,n)=>{if(!n)return[0,1];const z=1.96,p=m/n,den=1+z*z/n,c=(p+z*z/(2*n))/den,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/den;return[Math.max(0,c-h),Math.min(1,c+h)]};
+
+  // --- state
+  let scale=1,state='ready',ball,start=null,cur=null,aim=null,pred=null,dirty=false,model=true;
+  let shots=[],spots=[],streak=0,acc=0,flightT=0,endT=null,played=false;
+  let parts=[],pops=[],trail=[],shake=0,rimAmp=0,netS=0,netV=0,netStretch=0,onFire=false;
+  let career={m:0,a:0,best:0};try{const c=JSON.parse(localStorage.getItem('jg_shotlab_v1'));if(c&&c.a>=0)career=c}catch(e){}
+  const save=()=>{try{localStorage.setItem('jg_shotlab_v1',JSON.stringify(career))}catch(e){}};
+
+  function newRound(){shots=[];streak=0;spots=[...Array(ROUND)].map(()=>Math.random()<.4?130+Math.random()*160:400+Math.random()*240);
+    $('#over').hidden=true;state='ready';spawn();renderPanel();say('Pull back anywhere on the court and release. Gold arcs are simulated makes, red arcs are misses.')}
+  function spawn(){const x=spots[shots.length];ball={x,y:BALL_Y,vx:0,vy:0,rot:0,born:performance.now(),value:x<LINE3?3:2};trail=[];aim=pred=null;onFire=false;
+    cv.dataset.x=Math.round(x);cv.dataset.state=state;renderHud();liveProb(null)}
+  function shoot(a){const f=spread(ball.x),[n1,n2]=gauss(Math.random);const ang=a.ang+n1*NOISE_ANG*f*Math.PI/180,spd=a.spd*(1+n2*NOISE_SPD*f);
+    ball.xfg=pred?pred.p:0;ball.vx=spd*Math.cos(ang);ball.vy=-spd*Math.sin(ang);state='flight';acc=0;flightT=0;endT=null;played=true;aim=null;cv.dataset.state=state;
+    if(!model)liveProb(null)}
+  function finish(){const made=!!ball.scored,s={made,value:ball.value,xfg:ball.xfg};shots.push(s);streak=made?streak+1:0;career.a++;if(made)career.m++;
+    const pts=total(),xp=xTotal(),pct=Math.round(s.xfg*100);
+    if(made&&streak===3)say(`Three in a row. It feels like a hot hand, but the model's odds for your next shot <em>haven't changed</em>.`);
+    else if(made&&s.xfg<.3)say(`Made it, with some luck: that shot goes in about <em>${Math.max(1,pct)}%</em> of the time.`);
+    else if(made)say(`Made it. The model gave that shot <em>${pct}%</em>.`);
+    else if(s.xfg>=.6)say(`Missed, but it was a good shot: it goes in <em>${pct}%</em> of the time.`);
+    else if(s.xfg<.2)say(`Missed. That was a <em>${pct}%</em> shot. Adjust until more arcs turn gold before you release.`);
+    else say(`Missed a <em>${pct}%</em> shot. That's normal variance.`);
+    if(shots.length>=ROUND){state='over';career.best=Math.max(career.best||0,pts);const d=pts-xp;
+      $('#overPts').innerHTML=`${pts}<small>pts</small>`;
+      $('#overMsg').innerHTML=`The model expected <b>${xp.toFixed(1)}</b>, so you finished <b>${Math.abs(d).toFixed(1)} points ${d>=0?'above':'below'}</b> expected. Ten shots is a small sample, so luck explains much of that gap.`;
+      setTimeout(()=>{$('#over').hidden=false},700)}
+    else{state='ready';spawn()}
+    save();renderPanel();cv.dataset.state=state}
+  const total=()=>shots.reduce((a,s)=>a+(s.made?s.value:0),0),xTotal=()=>shots.reduce((a,s)=>a+s.xfg*s.value,0);
+
+  // --- panel
+  function say(h){$('#insight').innerHTML='<span>'+h+'</span>'}
+  function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+  function renderHud(){$('#hudShot').textContent=`Shot ${String(Math.min(ROUND,shots.length+1)).padStart(2,'0')} / ${ROUND}`;
+    $('#hudVal').textContent=state==='over'?'':`· ${ball.value} pt`;$('#hudStreak').textContent=streak>=2?`· streak ×${streak}`:''}
+  function liveProb(p){const pv=$('#prob'),xp=$('#xp'),bar=$('#pbar');
+    if(p==null||!model){pv.textContent='—';pv.style.color='';bar.style.width='0';xp.innerHTML=model?'aim to run<br>the simulation':'model hidden';return}
+    pv.textContent=Math.round(p*100)+'%';pv.style.color=p>=.6?COL.gold:p>=.3?COL.amber:COL.rose;bar.style.width=p*100+'%';
+    xp.innerHTML=`${(p*ball.value).toFixed(2)} expected pts<br>on a ${ball.value}-pointer`}
+  function renderPanel(){const pts=total(),xp=xTotal(),d=pts-xp;
+    const pe=$('#pts');if(pe.textContent!==String(pts)){pe.textContent=pts;bump(pe)}
+    $('#xpts').textContent=xp.toFixed(1);const de=$('#diff'),dz=Math.abs(d)<.05;de.textContent=dz?'+0.0':(d>0?'+':'')+d.toFixed(1);de.className='v '+(shots.length&&!dz?(d>0?'pos':'neg'):'');
+    $('#strip').innerHTML=[...Array(ROUND)].map((_,i)=>{const s=shots[i];if(!s)return `<i class="${i===shots.length?'cur':''}">${i+1}</i>`;
+      return `<i class="${s.made?'make':'miss'}" title="Model: ${Math.round(s.xfg*100)}%">${s.made?s.value:'×'}</i>`}).join('');
+    // chart
+    const W=320,H=120,pl=22,pr=6,pt=8,pb=16;let a=[0],e=[0];shots.forEach(s=>{a.push(a[a.length-1]+(s.made?s.value:0));e.push(e[e.length-1]+s.xfg*s.value)});
+    const ymax=Math.max(10,Math.ceil(Math.max(pts,xp)*1.15/5)*5),X=i=>pl+i/ROUND*(W-pl-pr),Y=v=>H-pb-v/ymax*(H-pt-pb);
+    let h='';for(const v of [0,ymax/2,ymax])h+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(243,238,230,.1)"/><text x="${pl-6}" y="${Y(v)+3}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#5f5a54">${v}</text>`;
+    for(const i of [1,5,10])h+=`<text x="${X(i)}" y="${H-3}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#5f5a54">${i}</text>`;
+    const pth=arr=>arr.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
+    if(shots.length){h+=`<path d="${pth(e)}" fill="none" stroke="#a59e93" stroke-width="1.5" stroke-dasharray="4 4"/><path d="${pth(a)}" fill="none" stroke="${COL.gold}" stroke-width="2" stroke-linejoin="round"/>`;
+      a.forEach((v,i)=>{if(i)h+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===a.length-1?3.5:2}" fill="${COL.gold}"/>`})}
+    else h+=`<text x="${(W+pl)/2}" y="${H/2}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5f5a54" letter-spacing="1.5">TAKE YOUR FIRST SHOT</text>`;
+    $('#chart').innerHTML=h;
+    const c=$('#career');if(!career.a)c.innerHTML='Your all-time shooting percentage and its confidence interval appear here after your first shot.';
+    else{const[lo,hi]=wilson(career.m,career.a);c.innerHTML=`All-time <b>${career.m}/${career.a}</b> · <b>${Math.round(career.m/career.a*100)}% FG</b><br>95% confidence interval: ${Math.round(lo*100)}–${Math.round(hi*100)}%${career.best?` · best round <b>${career.best}</b>`:''}`}
+    renderHud()}
+
+  // --- input
+  const pos=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/scale,y:(e.clientY-b.top)/scale}};
+  cv.addEventListener('pointerdown',e=>{if(state!=='ready')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}start=cur=pos(e);state='aim';dirty=true;cv.dataset.state=state});
+  cv.addEventListener('pointermove',e=>{if(state==='aim'){cur=pos(e);dirty=true}});
+  const release=()=>{if(state!=='aim')return;refreshAim();if(aim)shoot(aim);else{state='ready';pred=null;liveProb(null);cv.dataset.state=state}};
+  cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',()=>{if(state==='aim'){state='ready';aim=pred=null;liveProb(null)}});
+  function refreshAim(){if(!dirty)return;dirty=false;aim=aimFrom(start.x-cur.x,start.y-cur.y);pred=aim?predict(ball.x,aim):null;liveProb(pred?pred.p:null)}
+  $('#again').addEventListener('click',newRound);
+  $('#modelBtn').addEventListener('click',e=>{model=!model;e.currentTarget.textContent='Model: '+(model?'on':'off');e.currentTarget.setAttribute('aria-pressed',model);liveProb(pred?pred.p:null);
+    say(model?'Model on. Gold arcs are simulated makes, red arcs are misses.':'Model hidden. You see its estimate only after you shoot.')});
+
+  // --- effects
+  function burst(x,y,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(.3+Math.random());parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.4,life:0,max:.6+Math.random()*.6,c:cols[i%cols.length],s:2+Math.random()*3,g:900})}}
+  function onScore(){const v=ball.value;burst(HOOP,RIM_Y+20,RM?0:22,[COL.gold,COL.amber,COL.ink,COL.rose],420);
+    pops.push({x:HOOP-10,y:RIM_Y-40,t:`+${v}`,life:0,c:COL.gold,s:44});
+    shake=RM?0:4;netV=ball.vx*.5+140;netStretch=18;ball.vx*=.35;ball.vy*=.7}
+
+  // --- loop
+  function update(dt,now){
+    if(state==='aim')refreshAim();
+    if(state==='flight'){acc+=dt;flightT+=dt;
+      while(acc>=DT){acc-=DT;const was=ball.scored;ball.hit=0;step(ball);ball.rot+=ball.vx*DT/R;
+        if(ball.hit>80&&!ball.floor){rimAmp=Math.min(6,ball.hit/120);if(!RM)shake=Math.max(shake,2)}
+        if(ball.scored&&!was)onScore()}
+      trail.push(ball.x,ball.y);if(trail.length>36)trail.splice(0,2);
+      if(onFire&&!RM)for(let i=0;i<2;i++)parts.push({x:ball.x+(Math.random()-.5)*R,y:ball.y+(Math.random()-.5)*R,vx:(Math.random()-.5)*40,vy:-60-Math.random()*90,life:0,max:.35+Math.random()*.3,c:Math.random()<.5?COL.amber:COL.rose,s:4+Math.random()*5,g:-200,flame:1});
+      if(endT==null){if(ball.scored)endT=flightT+.9;else if(ball.floor)endT=flightT+.55;else if(ball.x>LW+60||ball.x<-60)endT=flightT+.15;else if(flightT>7)endT=flightT}
+      if(endT!=null&&flightT>=endT)finish()}
+    for(const p of parts){p.life+=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}parts=parts.filter(p=>p.life<p.max);
+    for(const p of pops){p.life+=dt;p.y-=40*dt}pops=pops.filter(p=>p.life<1.3);
+    netV+=(-180*netS-9*netV)*dt;netS+=netV*dt;netStretch*=Math.pow(.02,dt);shake*=Math.pow(.004,dt);rimAmp*=Math.pow(.01,dt)}
+
+  const F=(base,minPx)=>Math.max(base,(minPx||9)/scale);
+  const line=(a,b,c,d)=>{ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()};
+  function poly(p,n){ctx.beginPath();ctx.moveTo(p[0],p[1]);const m=Math.min(p.length,n||p.length);for(let i=2;i<m;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.stroke()}
+  function drawBall(x,y,rot,sc){ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);
+    if(onFire){ctx.shadowColor=COL.amber;ctx.shadowBlur=30}
+    const g=ctx.createRadialGradient(-6,-7,2,0,0,R);g.addColorStop(0,'#ffc078');g.addColorStop(.6,'#f07a2a');g.addColorStop(1,'#b8491a');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R,0,6.283);ctx.fill();ctx.shadowBlur=0;
+    ctx.rotate(rot);ctx.strokeStyle='rgba(60,20,6,.85)';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(0,0,R,0,6.283);ctx.clip();
+    line(-R,0,R,0);line(0,-R,0,R);ctx.beginPath();ctx.arc(-R*1.3,0,R,-.9,.9);ctx.stroke();ctx.beginPath();ctx.arc(R*1.3,0,R,Math.PI-.9,Math.PI+.9);ctx.stroke();ctx.restore()}
+
+  function draw(now){const t=now/1000;ctx.clearRect(0,0,LW,LH);ctx.save();if(shake>.3)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+    // chart-paper grid
+    ctx.strokeStyle='rgba(243,238,230,.035)';ctx.lineWidth=1;for(let x=100;x<LW;x+=100)line(x,50,x,FLOOR);for(let y=140;y<FLOOR;y+=100)line(0,y,LW,y);
+    // floor + zones
+    const fg=ctx.createLinearGradient(0,FLOOR,0,LH);fg.addColorStop(0,'rgba(245,196,107,.13)');fg.addColorStop(1,'rgba(245,196,107,0)');ctx.fillStyle=fg;ctx.fillRect(0,FLOOR,LW,LH-FLOOR);
+    ctx.lineWidth=2;ctx.strokeStyle=COL.violet;line(0,FLOOR,LINE3,FLOOR);ctx.strokeStyle='rgba(245,196,107,.8)';line(LINE3,FLOOR,LW,FLOOR);
+    ctx.strokeStyle=COL.ink;line(LINE3,FLOOR-9,LINE3,FLOOR+9);
+    ctx.font=`500 ${F(12,8.5)}px "JetBrains Mono",monospace`;ctx.textAlign='center';ctx.fillStyle='rgba(160,140,255,1)';ctx.fillText('3 PT ZONE',LINE3/2,FLOOR+34);ctx.fillStyle='rgba(245,196,107,.75)';ctx.fillText('2 PT ZONE',(LINE3+RX1)/2,FLOOR+34);
+    // stanchion + backboard
+    ctx.strokeStyle='rgba(243,238,230,.22)';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(958,FLOOR);ctx.lineTo(958,215);ctx.lineTo(BBX+8,215);ctx.stroke();
+    ctx.fillStyle='rgba(243,238,230,.14)';ctx.strokeStyle='rgba(243,238,230,.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.rect(BBX,BB_TOP,8,BB_BOT-BB_TOP);ctx.fill();ctx.stroke();
+    // net
+    const ry=RIM_Y+Math.sin(t*70)*rimAmp,nb=ry+48+netStretch,sw=clamp(netS,-22,22);
+    ctx.strokeStyle='rgba(243,238,230,.6)';ctx.lineWidth=1.2;const top=i=>RX1+i/5*(RX2-RX1),bot=i=>RX1+13+i/5*(RX2-RX1-26)+sw;
+    for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(top(i),ry);ctx.quadraticCurveTo((top(i)+bot(i))/2+sw*.3,ry+24,bot(i),nb);ctx.stroke()}
+    for(const k of [.33,.66,1]){ctx.beginPath();for(let i=0;i<6;i++){const x=top(i)+(bot(i)-top(i))*k+sw*.3*Math.sin(k*3.14),y=ry+(nb-ry)*k+(i%2?3:-3)*(k<1);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+    // model view while aiming
+    if(state==='aim'&&aim&&pred){
+      if(model){ctx.lineWidth=1.4;for(const q of pred.paths){ctx.strokeStyle=q.m?'rgba(245,196,107,.34)':'rgba(255,79,123,.2)';poly(q.p)}
+        ctx.setLineDash([3,9]);ctx.strokeStyle='rgba(243,238,230,.85)';ctx.lineWidth=2;poly(pred.mean);ctx.setLineDash([])}
+      else{ctx.setLineDash([3,9]);ctx.strokeStyle='rgba(243,238,230,.7)';ctx.lineWidth=2;poly(pred.mean,22);ctx.setLineDash([])}
+      // pull band
+      const dx=cur.x-start.x,dy=cur.y-start.y,L=Math.hypot(dx,dy)||1,k=Math.min(L,300)/L,hx=ball.x+dx*k,hy=ball.y+dy*k;
+      const bg=ctx.createLinearGradient(ball.x,ball.y,hx,hy);bg.addColorStop(0,'rgba(245,196,107,.9)');bg.addColorStop(1,'rgba(255,79,123,.5)');ctx.strokeStyle=bg;ctx.lineWidth=2+aim.t*4;line(ball.x,ball.y,hx,hy);
+      ctx.fillStyle=COL.ink;ctx.beginPath();ctx.arc(hx,hy,5+aim.t*3,0,6.283);ctx.fill();
+      if(model){const p=pred.p,lx=ball.x+R+16,ly=ball.y+R+34;ctx.textAlign='left';ctx.font=`600 ${F(36,18)}px Inter,system-ui,sans-serif`;ctx.fillStyle=p>=.6?COL.gold:p>=.3?COL.amber:COL.rose;ctx.fillText(Math.round(p*100)+'%',lx,ly);
+        ctx.font=`500 ${F(10,7.5)}px "JetBrains Mono",monospace`;ctx.fillStyle='rgba(243,238,230,.6)';ctx.fillText('MAKE PROBABILITY',lx+2,ly+F(16,11))}
+    }
+    // first-visit hint
+    if(state==='ready'&&!played){const u=(t%2.4)/2.4,e=u<.7?1-Math.pow(1-u/.7,3):1,hx=ball.x-150*e,hy=ball.y+105*e,al=u<.85?1:1-(u-.85)/.15;
+      ctx.globalAlpha=.75*al;ctx.setLineDash([4,7]);ctx.strokeStyle=COL.gold;ctx.lineWidth=2;line(ball.x,ball.y,hx,hy);ctx.setLineDash([]);ctx.fillStyle=COL.ink;ctx.beginPath();ctx.arc(hx,hy,7,0,6.283);ctx.fill();ctx.globalAlpha=1;
+      ctx.font=`500 ${F(13,9)}px "JetBrains Mono",monospace`;ctx.textAlign='center';ctx.fillStyle='rgba(243,238,230,.8)';ctx.fillText('PULL BACK AND RELEASE',clamp(ball.x,200,640),ball.y-54)}
+    // trail
+    for(let i=0;i<trail.length;i+=2){const k=i/trail.length;ctx.fillStyle=onFire?`rgba(255,138,61,${k*.3})`:`rgba(245,196,107,${k*.2})`;ctx.beginPath();ctx.arc(trail[i],trail[i+1],R*k*.9,0,6.283);ctx.fill()}
+    // ball + shadow
+    if(state!=='over'){const idle=state==='flight'?0:Math.sin(t*2.2)*4,by=ball.y+idle,h=clamp((FLOOR-by)/400,0,1),pop=clamp((now-ball.born)/260,0,1),sc=state==='flight'?1:pop*(1+.25*Math.sin(pop*3.14));
+      ctx.fillStyle=`rgba(0,0,0,${.45-h*.3})`;ctx.beginPath();ctx.ellipse(ball.x,FLOOR+5,R*(1.3-h*.5),4,0,0,6.283);ctx.fill();
+      if(state!=='flight'){ctx.strokeStyle='rgba(243,238,230,.14)';ctx.setLineDash([2,6]);ctx.lineWidth=1;line(ball.x,by+R+4,ball.x,FLOOR);ctx.setLineDash([])}
+      drawBall(ball.x,by,ball.rot,sc)}
+    // rim in front of the ball
+    ctx.strokeStyle=COL.amber;ctx.lineWidth=5;ctx.lineCap='round';ctx.shadowColor=COL.amber;ctx.shadowBlur=rimAmp*6;line(RX1-3,ry,BBX,ry);ctx.shadowBlur=0;
+    // particles + popups
+    for(const p of parts){const k=1-p.life/p.max;ctx.globalAlpha=k;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.s*(p.flame?k:1),0,6.283);ctx.fill()}ctx.globalAlpha=1;
+    for(const p of pops){const k=p.life/1.3;ctx.globalAlpha=k<.15?k/.15:1-Math.max(0,(k-.6)/.4);ctx.fillStyle=p.c;ctx.textAlign='center';
+      ctx.font=p.mono?`500 ${p.s}px "JetBrains Mono",monospace`:`600 ${p.s}px Inter,system-ui,sans-serif`;ctx.fillText(p.t,p.x,p.y)}ctx.globalAlpha=1;
+    ctx.restore()}
+
+  function fit(){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth;if(!w)return;cv.width=Math.round(w*d);cv.height=Math.round(w*LH/LW*d);scale=w/LW;ctx.setTransform(d*scale,0,0,d*scale,0,0)}
+  let vis=false,last=performance.now();new IntersectionObserver(e=>{vis=e[0].isIntersecting;last=performance.now()}).observe(cv);
+  addEventListener('resize',fit);
+  newRound();fit();
+  (function frame(now){requestAnimationFrame(frame);if(!vis)return;const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(!scale||cv.width<10)fit();update(dt,now);draw(now)})(performance.now());
+})();
+
+</script>
 </body>
 </html>
